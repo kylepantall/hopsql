@@ -79,6 +79,36 @@ describe('update checks', () => {
     });
   });
 
+  it('follows a renamed repository to its release', async () => {
+    await withCache(async (cacheDir) => {
+      const moved = 'https://github.com/neworg/hopsql/releases/latest';
+      const fetcher = vi
+        .fn()
+        .mockResolvedValueOnce(new Response(null, { status: 301, headers: { location: moved } }))
+        .mockResolvedValueOnce(redirect('https://github.com/neworg/hopsql/releases/tag/v1.2.0'));
+      const latest = await fetchLatestRelease({ cacheDir, fetch: fetcher, env: {} });
+      expect(latest?.version).toBe('1.2.0');
+      expect(fetcher).toHaveBeenCalledTimes(2);
+      expect(fetcher.mock.calls[1][0]).toBe(moved);
+    });
+  });
+
+  it('gives up on a redirect loop and does not leave the release host', async () => {
+    await withCache(async (cacheDir) => {
+      const loop = vi
+        .fn()
+        .mockImplementation(async () => redirect('https://github.com/a/b/releases/latest'));
+      await expect(fetchLatestRelease({ cacheDir, fetch: loop, env: {} })).rejects.toThrow();
+      const elsewhere = vi
+        .fn()
+        .mockImplementation(async () => redirect('https://example.com/a/b/releases/latest'));
+      expect(
+        await fetchLatestRelease({ cacheDir, fetch: elsewhere, env: {}, maxAgeMs: 0 })
+      ).toBeNull();
+      expect(elsewhere).toHaveBeenCalledOnce();
+    });
+  });
+
   it('rejects failed checks and tags the installer would not accept', async () => {
     await withCache(async (cacheDir) => {
       for (const status of [200, 404, 429, 500]) {
