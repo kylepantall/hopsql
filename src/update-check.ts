@@ -80,6 +80,36 @@ interface CheckOptions {
   env?: NodeJS.ProcessEnv;
 }
 
+/** Hops allowed when the repository was renamed or moved to another owner. */
+const MAX_RELEASE_HOPS = 3;
+
+/**
+ * Where `<source>/releases/latest` ends up. A renamed or transferred
+ * repository first redirects to its new `/releases/latest` on the same host;
+ * those hops are followed so installed copies keep finding releases.
+ */
+async function releaseLocation(source: string, fetcher: typeof fetch): Promise<string> {
+  const origin = new URL(source).origin;
+  let url = `${source}/releases/latest`;
+  for (let hop = 0; hop <= MAX_RELEASE_HOPS; hop++) {
+    const response = await fetcher(url, {
+      method: 'HEAD',
+      redirect: 'manual',
+      headers: { 'User-Agent': 'hopsql-update-check' },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (response.status < 300 || response.status >= 400)
+      throw new Error(`GitHub release check failed (HTTP ${response.status})`);
+    // With no release published, GitHub redirects to the release list instead.
+    const location = response.headers.get('location') ?? '';
+    const next = URL.canParse(location, url) ? new URL(location, url) : null;
+    if (!next || next.origin !== origin || !next.pathname.endsWith('/releases/latest'))
+      return location;
+    url = next.href;
+  }
+  throw new Error('GitHub release check failed (too many redirects)');
+}
+
 /** Latest stable GitHub release, cached on disk so startup checks stay cheap. */
 export async function fetchLatestRelease(
   options: CheckOptions = {}
@@ -98,16 +128,7 @@ export async function fetchLatestRelease(
   }
   // The web redirect, not api.github.com: the unauthenticated API allows 60
   // requests an hour per IP, which shared office and VPN addresses exhaust.
-  const response = await (options.fetch ?? fetch)(`${source}/releases/latest`, {
-    method: 'HEAD',
-    redirect: 'manual',
-    headers: { 'User-Agent': 'hopsql-update-check' },
-    signal: AbortSignal.timeout(5000),
-  });
-  if (response.status < 300 || response.status >= 400)
-    throw new Error(`GitHub release check failed (HTTP ${response.status})`);
-  // With no release published, GitHub redirects to the release list instead.
-  const location = response.headers.get('location') ?? '';
+  const location = await releaseLocation(source, options.fetch ?? fetch);
   const match = /\/releases\/tag\/([^/?#]+)$/.exec(location);
   let latest: LatestRelease | null = null;
   if (match) {
