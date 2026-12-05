@@ -102,7 +102,9 @@ describe('update checks', () => {
       const elsewhere = vi
         .fn()
         .mockImplementation(async () => redirect('https://example.com/a/b/releases/latest'));
-      expect(await fetchLatestRelease({ cacheDir, fetch: elsewhere, env: {}, maxAgeMs: 0 })).toBeNull();
+      expect(
+        await fetchLatestRelease({ cacheDir, fetch: elsewhere, env: {}, maxAgeMs: 0 })
+      ).toBeNull();
       expect(elsewhere).toHaveBeenCalledOnce();
     });
   });
