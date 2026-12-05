@@ -7,10 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-05
+
 ### Added
 
 - `vpnhop` VPN provider (`"vpn": { "provider": "vpnhop", "profile": "aws" }`, or `hopsql vpn use <profile> <connection>... --vpnhop`): dials direct connections and the first SSH hop through the SOCKS proxy `vpnhop proxy <profile> --json` returns, like `docker`. The proxy is cached briefly and never past its lease (`expiresAt`); a failed dial asks vpnhop again. hopsql never stops vpnhop tunnels. Not available with SSM. Needs vpnhop 0.2.0+.
 - `hopsql vpn list` also lists vpnhop profiles (`vpnhop list --json`). `hopsql doctor` reports vpnhop when a connection needs it.
+
+### Fixed
+
+- Update check follows a repository that was renamed or moved to another owner (up to 3 redirects on the same host), so installed copies keep finding new releases.
+
+### Security
+
+- `cross-spawn` updated to 7.1.2 (Windows command-injection advisories).
 
 ## [1.4.1] - 2026-11-06
 
