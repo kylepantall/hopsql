@@ -1,0 +1,13 @@
+# Queue policy lives in orimovo/mergify-config. Mark a pull request ready and
+# Mergify merges it once ci-ok is green. The main ruleset forbids squash, so
+# this repo rebases.
+extends: mergify-config
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base~=^(main|master)$
+      - -draft
+      - -conflict
+      - label!=do-not-merge
+    merge_method: rebase
+    batch_size: 1
