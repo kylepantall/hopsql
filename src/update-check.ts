@@ -21,7 +21,7 @@ export function isNewerVersion(current: string, latest: string): boolean {
 
 /** The GitHub repository releases come from; HOPSQL_REPO matches the installers. */
 export function updateRepository(env = process.env): string {
-  const repo = env.HOPSQL_REPO || 'kylepantall/hopsql';
+  const repo = env.HOPSQL_REPO || 'orimovo/hopsql';
   // Dot segments would walk out of /repos/ in the API and download URLs.
   if (
     !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) ||

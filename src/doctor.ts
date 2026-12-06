@@ -147,8 +147,8 @@ export const TOOLS: ToolSpec[] = [
     needs: (c) => c.vpn?.provider === 'vpnhop',
     hint: (platform) =>
       platform === 'win32'
-        ? 'see https://github.com/kylepantall/vpnhop'
-        : 'curl -fsSL https://raw.githubusercontent.com/kylepantall/vpnhop/main/scripts/install.sh | bash, or set VPNHOP_BIN',
+        ? 'see https://github.com/orimovo/vpnhop'
+        : 'curl -fsSL https://raw.githubusercontent.com/orimovo/vpnhop/main/scripts/install.sh | bash, or set VPNHOP_BIN',
   },
   {
     name: 'session-manager-plugin',

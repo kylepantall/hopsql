@@ -116,11 +116,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kylepantall/hopsql.git"
+    "url": "git+https://github.com/orimovo/hopsql.git"
   },
   "bugs": {
-    "url": "https://github.com/kylepantall/hopsql/issues"
+    "url": "https://github.com/orimovo/hopsql/issues"
   },
-  "homepage": "https://github.com/kylepantall/hopsql#readme",
+  "homepage": "https://github.com/orimovo/hopsql#readme",
   "packageManager": "bun@1.4.3"
 }

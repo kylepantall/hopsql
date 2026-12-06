@@ -7,13 +7,13 @@ You need an MCP client and either an instance configuration file or a DBeaver-co
 macOS / Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kylepantall/hopsql/main/scripts/install.sh | bash -s -- --claude
+curl -fsSL https://raw.githubusercontent.com/orimovo/hopsql/main/scripts/install.sh | bash -s -- --claude
 ```
 
 Windows (PowerShell):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/kylepantall/hopsql/main/scripts/install.ps1))) -Claude
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/orimovo/hopsql/main/scripts/install.ps1))) -Claude
 ```
 
 | | macOS / Linux | Windows |

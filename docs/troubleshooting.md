@@ -60,4 +60,4 @@ Rerun the install command, then restart the MCP client. Confirm the installed ve
 
 Include the Hopsql version, operating system, database engine, sanitized error, and a minimal reproduction. Do not include a credentials file or a production database dump.
 
-[Open a GitHub issue](https://github.com/kylepantall/hopsql/issues)
+[Open a GitHub issue](https://github.com/orimovo/hopsql/issues)

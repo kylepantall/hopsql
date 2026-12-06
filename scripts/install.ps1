@@ -1,8 +1,8 @@
 # Installs this fork from GitHub (it is not published to npm) and builds it with
 # Bun, on Windows. HOPSQL_SOURCE_DIR installs from a local checkout instead.
 #
-#   irm https://raw.githubusercontent.com/kylepantall/hopsql/main/scripts/install.ps1 | iex
-#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/kylepantall/hopsql/main/scripts/install.ps1))) -Claude
+#   irm https://raw.githubusercontent.com/orimovo/hopsql/main/scripts/install.ps1 | iex
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/orimovo/hopsql/main/scripts/install.ps1))) -Claude
 [CmdletBinding()]
 param(
   [string]$Ref = 'main',
@@ -53,7 +53,7 @@ function Get-NativeOutput([scriptblock]$Command) {
 }
 
 function Install-Hopsql {
-  $repo = if ($env:HOPSQL_REPO) { $env:HOPSQL_REPO } else { 'kylepantall/hopsql' }
+  $repo = if ($env:HOPSQL_REPO) { $env:HOPSQL_REPO } else { 'orimovo/hopsql' }
   if ($Help) {
     Write-Host "Usage: install.ps1 [-Ref <branch|tag|commit>] [-Claude [-Force]]"
     Write-Host "Builds $repo (default main) under %LOCALAPPDATA%\hopsql with a launcher in its bin folder."
