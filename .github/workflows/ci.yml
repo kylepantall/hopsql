@@ -11,7 +11,25 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  # Docs-only pull requests skip the heavy jobs; ci-ok still reports.
+  # README.md, CHANGELOG.md and LICENSE ship in the npm package, so they count as code.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      code: ${{ steps.c.outputs.code }}
+    steps:
+      - id: c
+        uses: orimovo/mergify-config/changes@v1
+        with:
+          code-paths: |
+            README.md
+            CHANGELOG.md
+            LICENSE
   build:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -67,6 +85,8 @@ jobs:
           path: dist/
       - run: node scripts/check-package.mjs
   windows-installer:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
@@ -79,6 +99,8 @@ jobs:
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun test --isolate tests/install-windows.test.ts
   integration:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -98,6 +120,8 @@ jobs:
       - run: bun run build
       - run: ${{ matrix.runtime }} scripts/integration.mjs --engines=${{ matrix.engine }}
   rust:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -121,6 +145,8 @@ jobs:
           name: rust-wasm-linux
           path: src/native/
   duckdb:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -147,6 +173,8 @@ jobs:
         env:
           HOPSQL_DUCKDB_CLI: ${{ runner.temp }}/duckdb
   tls:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -165,6 +193,8 @@ jobs:
       - run: ${{ matrix.runtime }} scripts/check-tls.mjs
       - run: ${{ matrix.runtime }} scripts/check-http-transport.mjs
   clickhouse:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -181,3 +211,13 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run build
       - run: ${{ matrix.runtime }} scripts/check-clickhouse.mjs
+  # The one check the organization ruleset requires. It runs always, so a
+  # failed or cancelled job above turns it red instead of leaving it skipped.
+  ci-ok:
+    if: always()
+    needs: [changes, build, node, windows-installer, integration, rust, duckdb, tls, clickhouse]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: orimovo/mergify-config/ci-ok@v1
+        with:
+          needs: ${{ toJSON(needs) }}
