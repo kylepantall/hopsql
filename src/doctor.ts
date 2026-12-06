@@ -13,6 +13,7 @@ import { resolveWindowsCommand } from './net/ssm.js';
 import { dockerPath } from './net/vpn-docker.js';
 import { vpnhopPath } from './net/vpnhop.js';
 import { sqlDialect } from './policy/analyzer.js';
+import { GITHUB_OWNER } from './update-check.js';
 import {
   dumpFlavorFor,
   dumpInstallHint,
@@ -147,8 +148,8 @@ export const TOOLS: ToolSpec[] = [
     needs: (c) => c.vpn?.provider === 'vpnhop',
     hint: (platform) =>
       platform === 'win32'
-        ? 'see https://github.com/orimovo/vpnhop'
-        : 'curl -fsSL https://raw.githubusercontent.com/orimovo/vpnhop/main/scripts/install.sh | bash, or set VPNHOP_BIN',
+        ? `see https://github.com/${GITHUB_OWNER}/vpnhop`
+        : `curl -fsSL https://raw.githubusercontent.com/${GITHUB_OWNER}/vpnhop/main/scripts/install.sh | bash, or set VPNHOP_BIN`,
   },
   {
     name: 'session-manager-plugin',

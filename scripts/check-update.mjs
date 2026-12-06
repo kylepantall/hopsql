@@ -21,11 +21,11 @@ import { join, resolve } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { ElicitRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+import { DEFAULT_REPO as repo } from '../dist/update-check.js';
 
 const directory = mkdtempSync(join(tmpdir(), 'hopsql-update-check-'));
 const install = join(directory, 'install');
 const marker = join(directory, 'installer-ran');
-const repo = 'orimovo/hopsql';
 const tag = 'v99.0.0';
 
 // An installer-managed layout: <install>/app/dist/index.js.
