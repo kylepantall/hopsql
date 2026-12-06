@@ -19,9 +19,14 @@ export function isNewerVersion(current: string, latest: string): boolean {
   return false;
 }
 
+/** The GitHub owner of hopsql and its sibling tools. Rename the owner here only. */
+export const GITHUB_OWNER = 'orimovo';
+/** This project's `owner/repo`, unless HOPSQL_REPO overrides it. */
+export const DEFAULT_REPO = `${GITHUB_OWNER}/hopsql`;
+
 /** The GitHub repository releases come from; HOPSQL_REPO matches the installers. */
 export function updateRepository(env = process.env): string {
-  const repo = env.HOPSQL_REPO || 'orimovo/hopsql';
+  const repo = env.HOPSQL_REPO || DEFAULT_REPO;
   // Dot segments would walk out of /repos/ in the API and download URLs.
   if (
     !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) ||

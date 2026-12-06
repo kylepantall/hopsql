@@ -1,5 +1,6 @@
 import './env-compat.js';
 import { registerPrivateValue, sanitizeDiagnostic } from './privacy.js';
+import { DEFAULT_REPO } from './update-check.js';
 import fs from 'node:fs';
 const VERSION = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
   .version as string;
@@ -117,7 +118,7 @@ Usage: hopsql                 Manage connections (in a terminal; MCP clients get
                               Install the latest GitHub release
 
 Quick setup:
-  curl -fsSL https://raw.githubusercontent.com/orimovo/hopsql/main/scripts/install.sh | bash -s -- --claude
+  curl -fsSL https://raw.githubusercontent.com/${DEFAULT_REPO}/main/scripts/install.sh | bash -s -- --claude
   hopsql install
   hopsql install claude
   hopsql install codex
@@ -154,7 +155,7 @@ Features:
   - Business insights tracking
   - Resource-based schema browsing
 
-For more information, visit: https://github.com/orimovo/hopsql
+For more information, visit: https://github.com/${DEFAULT_REPO}
 `);
   process.exit(0);
 }

@@ -5,6 +5,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import {
+  DEFAULT_REPO,
   checkForUpdate,
   fetchLatestRelease,
   getUpdateStatus,
@@ -20,7 +21,7 @@ afterEach(() => restoreEnv());
 // to the release list when none is published.
 const redirect = (location: string) => new Response(null, { status: 302, headers: { location } });
 const release = (tag: string) =>
-  redirect(`https://github.com/orimovo/hopsql/releases/tag/${encodeURIComponent(tag)}`);
+  redirect(`https://github.com/${DEFAULT_REPO}/releases/tag/${encodeURIComponent(tag)}`);
 
 async function withCache<T>(run: (cacheDir: string) => Promise<T>): Promise<T> {
   const cacheDir = await mkdtemp(join(tmpdir(), 'hopsql-update-'));
@@ -72,7 +73,7 @@ describe('update checks', () => {
     await withCache(async (cacheDir) => {
       const fetcher = vi
         .fn()
-        .mockResolvedValue(redirect('https://github.com/orimovo/hopsql/releases'));
+        .mockResolvedValue(redirect(`https://github.com/${DEFAULT_REPO}/releases`));
       const status = await getUpdateStatus('1.0.0', { cacheDir, fetch: fetcher, env: {} });
       expect(status.latest).toBeNull();
       expect(status.updateAvailable).toBe(false);
@@ -140,7 +141,7 @@ describe('update checks', () => {
       const mirror = { HOPSQL_UPDATE_GITHUB_URL: 'http://127.0.0.1:8123' };
       const latest = await fetchLatestRelease({ cacheDir, fetch: fetcher, env: mirror });
       expect(fetcher.mock.calls[0][0]).toBe(
-        'http://127.0.0.1:8123/orimovo/hopsql/releases/latest'
+        `http://127.0.0.1:8123/${DEFAULT_REPO}/releases/latest`
       );
       expect(latest?.url.startsWith('http://127.0.0.1:8123/')).toBe(true);
       await fetchLatestRelease({ cacheDir, fetch: fetcher, env: {} });
@@ -212,7 +213,7 @@ describe('update checks', () => {
       runUpdate('v1.0.0', { location: { installDir: '/tmp/x' }, fetch: fetcher, env: {} })
     ).rejects.toThrow();
     expect(fetcher.mock.calls[0][0]).toBe(
-      'https://raw.githubusercontent.com/orimovo/hopsql/v1.0.0/scripts/install.sh'
+      `https://raw.githubusercontent.com/${DEFAULT_REPO}/v1.0.0/scripts/install.sh`
     );
   });
 
