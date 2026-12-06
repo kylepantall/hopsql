@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-06
+
+### Changed
+
+- Installs, update checks and links point at the repository's new home, `orimovo/hopsql`. Nothing changes in how hopsql works.
+
 ## [1.5.0] - 2026-12-05
 
 ### Added
