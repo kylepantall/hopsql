@@ -1,6 +1,6 @@
 # Hopsql
 
-[![CI](https://github.com/kylepantall/hopsql/actions/workflows/ci.yml/badge.svg)](https://github.com/kylepantall/hopsql/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-716e65)](LICENSE)
+[![CI](https://github.com/orimovo/hopsql/actions/workflows/ci.yml/badge.svg)](https://github.com/orimovo/hopsql/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-716e65)](LICENSE)
 
 Give Claude Code, Codex and OpenCode read-only access to the databases you already use — including the ones behind bastions. Hopsql reuses your saved DBeaver connections, follows their SSH jump hosts (or AWS SSM), and queries with native drivers.
 
@@ -68,13 +68,13 @@ One command installs and registers it with Claude Code; no clone, Node.js or Bun
 **macOS / Linux**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kylepantall/hopsql/main/scripts/install.sh | bash -s -- --claude
+curl -fsSL https://raw.githubusercontent.com/orimovo/hopsql/main/scripts/install.sh | bash -s -- --claude
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/kylepantall/hopsql/main/scripts/install.ps1))) -Claude
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/orimovo/hopsql/main/scripts/install.ps1))) -Claude
 ```
 
 | What it does | macOS / Linux | Windows |
@@ -223,7 +223,7 @@ Large results use private, expiring handles with row and column pagination. Long
 | `HOPSQL_TIMEOUT` | Query timeout (ms) | `30000` |
 | `HOPSQL_DEBUG` | Enable debug logging | `false` |
 | `HOPSQL_UPDATE_NOTIFIER` | Check GitHub releases at startup and show notices on stderr | `true` |
-| `HOPSQL_REPO` | GitHub repository for update checks and `hopsql update` | `kylepantall/hopsql` |
+| `HOPSQL_REPO` | GitHub repository for update checks and `hopsql update` | `orimovo/hopsql` |
 | `HOPSQL_UPDATE_GITHUB_URL` / `HOPSQL_UPDATE_RAW_URL` | Origins for release checks and installer downloads (a mirror or test fixture) | `https://github.com` / `https://raw.githubusercontent.com` |
 | `HOPSQL_READ_ONLY` | Disable all write operations | `true` |
 | `HOPSQL_ALLOWED_CONNECTIONS` | Comma-separated whitelist of connection IDs or names | All |
@@ -468,7 +468,7 @@ hopsql vpn use Work orders-db --docker              # an imported OpenVPN Connec
 hopsql vpn use ~/vpn/work.ovpn orders-db --docker   # or any .ovpn file
 ```
 
-**vpnhop profiles:** add `--vpnhop` to use a [vpnhop](https://github.com/kylepantall/vpnhop)
+**vpnhop profiles:** add `--vpnhop` to use a [vpnhop](https://github.com/orimovo/vpnhop)
 profile (vpnhop 0.2.0+). vpnhop runs the tunnel and its credentials; hopsql calls
 `vpnhop proxy <profile> --json` and dials through the SOCKS proxy it returns, the same way as
 `--docker`. The first call may wait for Touch ID and the VPN connect, up to `connectTimeoutMs`
@@ -596,7 +596,7 @@ Resolve any conflicts, rename new `omnisql`/`OMNISQL_` references to `hopsql`/`H
 Bun 1.4.3 is the development runtime and package manager. Builds transpile with Bun; `bun run typecheck` remains required because transpilation does not check types. The built JavaScript also runs on Node 22.15+ and 24+.
 
 ```bash
-git clone https://github.com/kylepantall/hopsql.git
+git clone https://github.com/orimovo/hopsql.git
 cd hopsql
 bun install --frozen-lockfile
 bun run build

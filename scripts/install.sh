@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Installs this fork from GitHub (it is not published to npm) and builds it with
 # Bun. HOPSQL_SOURCE_DIR installs from a local checkout instead of downloading.
-HOPSQL_REPO="${HOPSQL_REPO:-kylepantall/hopsql}"
+HOPSQL_REPO="${HOPSQL_REPO:-orimovo/hopsql}"
 
 step() { printf '\n==> %s\n' "$*"; }
 info() { printf '    %s\n' "$*"; }

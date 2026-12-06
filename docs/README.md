@@ -7,7 +7,7 @@ It works with Claude Code, Codex, OpenCode, and other clients that can start an 
 ## Start with one command
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kylepantall/hopsql/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/orimovo/hopsql/main/scripts/install.sh | bash
 hopsql install
 ```
 

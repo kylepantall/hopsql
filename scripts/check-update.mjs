@@ -25,7 +25,7 @@ import { ElicitRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 const directory = mkdtempSync(join(tmpdir(), 'hopsql-update-check-'));
 const install = join(directory, 'install');
 const marker = join(directory, 'installer-ran');
-const repo = 'kylepantall/hopsql';
+const repo = 'orimovo/hopsql';
 const tag = 'v99.0.0';
 
 // An installer-managed layout: <install>/app/dist/index.js.

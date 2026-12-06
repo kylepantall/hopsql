@@ -117,7 +117,7 @@ Usage: hopsql                 Manage connections (in a terminal; MCP clients get
                               Install the latest GitHub release
 
 Quick setup:
-  curl -fsSL https://raw.githubusercontent.com/kylepantall/hopsql/main/scripts/install.sh | bash -s -- --claude
+  curl -fsSL https://raw.githubusercontent.com/orimovo/hopsql/main/scripts/install.sh | bash -s -- --claude
   hopsql install
   hopsql install claude
   hopsql install codex
@@ -154,7 +154,7 @@ Features:
   - Business insights tracking
   - Resource-based schema browsing
 
-For more information, visit: https://github.com/kylepantall/hopsql
+For more information, visit: https://github.com/orimovo/hopsql
 `);
   process.exit(0);
 }
